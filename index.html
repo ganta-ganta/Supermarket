@@ -95,6 +95,13 @@
   .add-btn:hover{background:var(--green-dark)}
   .add-btn.added{background:var(--lime);color:var(--green-deep)}
   .no-results{text-align:center;color:var(--muted);padding:2rem 0;display:none}
+
+  .card .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card .vis .off-badge{z-index:2}
+  .cat .ico{overflow:hidden;position:relative}
+  .cat .ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .basket{position:relative;overflow:hidden}
+  .basket img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -141,7 +148,7 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="basket"><span>🥦</span><span>🍎</span><span>🥛</span><span>🍞</span></div>
+      <div class="basket"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=60" alt="Fresh vegetables and groceries at Supermart Anantapur" onerror="this.remove()"><span>🥦</span><span>🍎</span><span>🥛</span><span>🍞</span></div>
       <div class="float-tag ft1">🌿 100% Fresh</div>
       <div class="float-tag ft2">🚚 Same-day Delivery</div>
       <div class="float-tag ft3">💰 Best Prices</div>
@@ -157,12 +164,12 @@
       <p>Tap a category to see its products instantly.</p>
     </div>
     <div class="cats">
-      <div class="cat" onclick="filterCat('Groceries',this)"><div class="ico" style="background:#dcfce7">🌾</div><b>Groceries</b><span>Rice, dal, atta &amp; more</span></div>
-      <div class="cat" onclick="filterCat('Dairy',this)"><div class="ico" style="background:#e0f2fe">🥛</div><b>Dairy</b><span>Milk, curd, paneer</span></div>
-      <div class="cat" onclick="filterCat('Snacks',this)"><div class="ico" style="background:#fef3c7">🍪</div><b>Snacks</b><span>Biscuits &amp; mixtures</span></div>
-      <div class="cat" onclick="filterCat('Household',this)"><div class="ico" style="background:#ede9fe">🧺</div><b>Household</b><span>Cleaning essentials</span></div>
-      <div class="cat" onclick="filterCat('Personal Care',this)"><div class="ico" style="background:#fce7f3">🧴</div><b>Personal Care</b><span>Soap, shampoo &amp; care</span></div>
-      <div class="cat" onclick="filterCat('All',this)"><div class="ico" style="background:#ffedd5">🛍️</div><b>View All</b><span>Full catalogue</span></div>
+      <div class="cat" onclick="filterCat('Groceries',this)"><div class="ico" style="background:#dcfce7">🌾<img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=60" alt="Groceries" loading="lazy" onerror="this.remove()"></div><b>Groceries</b><span>Rice, dal, atta &amp; more</span></div>
+      <div class="cat" onclick="filterCat('Dairy',this)"><div class="ico" style="background:#e0f2fe">🥛<img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=400&q=60" alt="Dairy" loading="lazy" onerror="this.remove()"></div><b>Dairy</b><span>Milk, curd, paneer</span></div>
+      <div class="cat" onclick="filterCat('Snacks',this)"><div class="ico" style="background:#fef3c7">🍪<img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=400&q=60" alt="Snacks" loading="lazy" onerror="this.remove()"></div><b>Snacks</b><span>Biscuits &amp; mixtures</span></div>
+      <div class="cat" onclick="filterCat('Household',this)"><div class="ico" style="background:#ede9fe">🧺<img src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=400&q=60" alt="Household" loading="lazy" onerror="this.remove()"></div><b>Household</b><span>Cleaning essentials</span></div>
+      <div class="cat" onclick="filterCat('Personal Care',this)"><div class="ico" style="background:#fce7f3">🧴<img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=400&q=60" alt="Personal Care" loading="lazy" onerror="this.remove()"></div><b>Personal Care</b><span>Soap, shampoo &amp; care</span></div>
+      <div class="cat" onclick="filterCat('All',this)"><div class="ico" style="background:#ffedd5">🛍️<img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=400&q=60" alt="View All" loading="lazy" onerror="this.remove()"></div><b>View All</b><span>Full catalogue</span></div>
     </div>
   </div>
 </section>
@@ -376,24 +383,24 @@
 </style>
 <script>
   var PRODUCTS = [
-    {id:1,  name:"Sona Masoori Rice",        cat:"Groceries",     unit:"5 kg bag",    price:349, mrp:420,  emoji:"🍚", bg:"#fef3c7"},
-    {id:2,  name:"Whole Wheat Atta",          cat:"Groceries",     unit:"10 kg bag",   price:415, mrp:480,  emoji:"🌾", bg:"#fef9c3"},
-    {id:3,  name:"Toor Dal",                  cat:"Groceries",     unit:"1 kg pack",   price:149, mrp:175,  emoji:"🫘", bg:"#ffedd5"},
-    {id:4,  name:"Sunflower Oil",             cat:"Groceries",     unit:"1 litre",     price:135, mrp:160,  emoji:"🌻", bg:"#fef08a"},
-    {id:5,  name:"Farm Fresh Milk",           cat:"Dairy",         unit:"500 ml pouch",price:27,  mrp:30,   emoji:"🥛", bg:"#e0f2fe"},
-    {id:6,  name:"Fresh Curd Cup",            cat:"Dairy",         unit:"400 g cup",   price:35,  mrp:40,   emoji:"🍶", bg:"#f0f9ff"},
-    {id:7,  name:"Malai Paneer",              cat:"Dairy",         unit:"200 g pack",  price:95,  mrp:110,  emoji:"🧀", bg:"#fef3c7"},
-    {id:8,  name:"Brown Eggs (12)",           cat:"Dairy",         unit:"12 pieces",   price:84,  mrp:96,   emoji:"🥚", bg:"#ffedd5"},
-    {id:9,  name:"Salted Biscuits",           cat:"Snacks",        unit:"300 g pack",  price:45,  mrp:55,   emoji:"🍪", bg:"#fde68a"},
-    {id:10, name:"Andhra Mixture",            cat:"Snacks",        unit:"400 g pack",  price:79,  mrp:95,   emoji:"🥜", bg:"#fef3c7"},
-    {id:11, name:"Masala Chips",              cat:"Snacks",        unit:"150 g pack",  price:35,  mrp:40,   emoji:"🍟", bg:"#fee2e2"},
-    {id:12, name:"Chocolate Cookies",         cat:"Snacks",        unit:"250 g pack",  price:60,  mrp:75,   emoji:"🍫", bg:"#f5d0a9"},
-    {id:13, name:"Floor Cleaner",             cat:"Household",     unit:"975 ml",      price:179, mrp:210,  emoji:"🧹", bg:"#ede9fe"},
-    {id:14, name:"Detergent Powder",          cat:"Household",     unit:"2 kg pack",   price:215, mrp:250,  emoji:"🧺", bg:"#dbeafe"},
-    {id:15, name:"Dishwash Gel",              cat:"Household",     unit:"500 ml",      price:99,  mrp:120,  emoji:"🍽️", bg:"#dcfce7"},
-    {id:16, name:"Bathing Soap (Pack of 3)",  cat:"Personal Care", unit:"3 × 100 g",   price:110, mrp:135,  emoji:"🧼", bg:"#fce7f3"},
-    {id:17, name:"Herbal Shampoo",            cat:"Personal Care", unit:"340 ml",      price:145, mrp:175,  emoji:"🧴", bg:"#e0e7ff"},
-    {id:18, name:"Toothpaste Family Pack",    cat:"Personal Care", unit:"300 g",       price:130, mrp:150,  emoji:"🪥", bg:"#cffafe"}
+    {id:1,  img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=60", name:"Sona Masoori Rice",        cat:"Groceries",     unit:"5 kg bag",    price:349, mrp:420,  emoji:"🍚", bg:"#fef3c7"},
+    {id:2,  img:"https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=60", name:"Whole Wheat Atta",          cat:"Groceries",     unit:"10 kg bag",   price:415, mrp:480,  emoji:"🌾", bg:"#fef9c3"},
+    {id:3,  img:"https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=800&q=60", name:"Toor Dal",                  cat:"Groceries",     unit:"1 kg pack",   price:149, mrp:175,  emoji:"🫘", bg:"#ffedd5"},
+    {id:4,  img:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=60", name:"Sunflower Oil",             cat:"Groceries",     unit:"1 litre",     price:135, mrp:160,  emoji:"🌻", bg:"#fef08a"},
+    {id:5,  img:"https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=60", name:"Farm Fresh Milk",           cat:"Dairy",         unit:"500 ml pouch",price:27,  mrp:30,   emoji:"🥛", bg:"#e0f2fe"},
+    {id:6,  img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=60", name:"Fresh Curd Cup",            cat:"Dairy",         unit:"400 g cup",   price:35,  mrp:40,   emoji:"🍶", bg:"#f0f9ff"},
+    {id:7,  img:"https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=800&q=60", name:"Malai Paneer",              cat:"Dairy",         unit:"200 g pack",  price:95,  mrp:110,  emoji:"🧀", bg:"#fef3c7"},
+    {id:8,  img:"https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=800&q=60", name:"Brown Eggs (12)",           cat:"Dairy",         unit:"12 pieces",   price:84,  mrp:96,   emoji:"🥚", bg:"#ffedd5"},
+    {id:9,  img:"https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=60", name:"Salted Biscuits",           cat:"Snacks",        unit:"300 g pack",  price:45,  mrp:55,   emoji:"🍪", bg:"#fde68a"},
+    {id:10, img:"https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format&fit=crop&w=800&q=60", name:"Andhra Mixture",            cat:"Snacks",        unit:"400 g pack",  price:79,  mrp:95,   emoji:"🥜", bg:"#fef3c7"},
+    {id:11, img:"https://images.unsplash.com/photo-1613919113640-25732ec5e61f?auto=format&fit=crop&w=800&q=60", name:"Masala Chips",              cat:"Snacks",        unit:"150 g pack",  price:35,  mrp:40,   emoji:"🍟", bg:"#fee2e2"},
+    {id:12, img:"https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=800&q=60", name:"Chocolate Cookies",         cat:"Snacks",        unit:"250 g pack",  price:60,  mrp:75,   emoji:"🍫", bg:"#f5d0a9"},
+    {id:13, img:"https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=800&q=60", name:"Floor Cleaner",             cat:"Household",     unit:"975 ml",      price:179, mrp:210,  emoji:"🧹", bg:"#ede9fe"},
+    {id:14, img:"https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=800&q=60", name:"Detergent Powder",          cat:"Household",     unit:"2 kg pack",   price:215, mrp:250,  emoji:"🧺", bg:"#dbeafe"},
+    {id:15, img:"https://images.unsplash.com/photo-1581622558663-b2e33377dfb2?auto=format&fit=crop&w=800&q=60", name:"Dishwash Gel",              cat:"Household",     unit:"500 ml",      price:99,  mrp:120,  emoji:"🍽️", bg:"#dcfce7"},
+    {id:16, img:"https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=800&q=60", name:"Bathing Soap (Pack of 3)",  cat:"Personal Care", unit:"3 × 100 g",   price:110, mrp:135,  emoji:"🧼", bg:"#fce7f3"},
+    {id:17, img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=60", name:"Herbal Shampoo",            cat:"Personal Care", unit:"340 ml",      price:145, mrp:175,  emoji:"🧴", bg:"#e0e7ff"},
+    {id:18, img:"https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&w=800&q=60", name:"Toothpaste Family Pack",    cat:"Personal Care", unit:"300 g",       price:130, mrp:150,  emoji:"🪥", bg:"#cffafe"}
   ];
   var cart = {};           // id -> qty
   var activeCat = "All";
@@ -413,7 +420,7 @@
       var off = Math.round((1 - p.price/p.mrp) * 100);
       var inCart = cart[p.id] > 0;
       return '<article class="card">' +
-        '<div class="vis" style="background:' + p.bg + '"><span>' + p.emoji + '</span>' +
+        '<div class="vis" style="background:' + p.bg + '"><span>' + p.emoji + '</span><img src="' + p.img + '" alt="' + p.name + '" loading="lazy" onerror="this.remove()">' +
         (off > 0 ? '<span class="off-badge">' + off + '% OFF</span>' : '') + '</div>' +
         '<div class="body"><span class="cat-name">' + p.cat + '</span>' +
         '<h3>' + p.name + '</h3><span class="unit">' + p.unit + '</span>' +
